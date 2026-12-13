@@ -4,4 +4,7 @@
     <Project Path="src/Kundportal.Infrastructure/Kundportal.Infrastructure.csproj" />
     <Project Path="src/Kundportal.Web/Kundportal.Web.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Kundportal.Web.Tests/Kundportal.Web.Tests.csproj" />
+  </Folder>
 </Solution>
