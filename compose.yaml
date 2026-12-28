@@ -1,13 +1,11 @@
 services:
   api:
-    image: kundportal-api:1.0
-    pull_policy: never
+    image: andersson76/kundportal-api:1.0
     ports:
       - "127.0.0.1:5092:8080"
 
   web:
-    image: kundportal-web:1.0
-    pull_policy: never
+    image: andersson76/kundportal-web:1.0
     environment:
       Api__BaseUrl: "http://api:8080"
     ports:
