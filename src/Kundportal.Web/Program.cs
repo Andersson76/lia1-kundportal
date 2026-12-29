@@ -7,10 +7,45 @@ public static class Program
     public static WebApplication CreateApp(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
+
         builder.Services.AddHealthChecks();
 
+        builder.Services.AddHttpClient("Api", client =>
+        {
+            client.BaseAddress = new Uri(
+                builder.Configuration["Api:BaseUrl"]
+                ?? "http://localhost:5092");
+
+            client.Timeout = TimeSpan.FromSeconds(5);
+        });
+
         var app = builder.Build();
+
         app.MapHealthChecks("/health");
+
+        app.MapGet("/health/api", async (
+            IHttpClientFactory factory,
+            CancellationToken ct) =>
+        {
+            using var client = factory.CreateClient("Api");
+
+            try
+            {
+                using var response = await client.GetAsync("/health", ct);
+
+                if (response.IsSuccessStatusCode &&
+                    await response.Content.ReadAsStringAsync(ct) == "Healthy")
+                {
+                    return Results.Text("API: Healthy");
+                }
+            }
+            catch (HttpRequestException) { }
+            catch (OperationCanceledException)
+                when (!ct.IsCancellationRequested) { }
+
+            return Results.StatusCode(503);
+        });
+
         return app;
     }
 }
