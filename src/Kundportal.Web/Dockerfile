@@ -6,6 +6,7 @@ WORKDIR /src
 # Copy project files
 COPY ["src/Kundportal.Web/Kundportal.Web.csproj", "src/Kundportal.Web/"]
 COPY ["src/Kundportal.Core/Kundportal.Core.csproj", "src/Kundportal.Core/"]
+COPY ["src/Kundportal.Http/Kundportal.Http.csproj", "src/Kundportal.Http/"]
 COPY ["src/Kundportal.Infrastructure/Kundportal.Infrastructure.csproj", "src/Kundportal.Infrastructure/"]
 
 # Restore dependencies

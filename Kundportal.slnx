@@ -2,6 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/Kundportal.Api/Kundportal.Api.csproj" />
     <Project Path="src/Kundportal.Core/Kundportal.Core.csproj" />
+    <Project Path="src/Kundportal.Http/Kundportal.Http.csproj" />
     <Project Path="src/Kundportal.Infrastructure/Kundportal.Infrastructure.csproj" />
     <Project Path="src/Kundportal.Web/Kundportal.Web.csproj" />
   </Folder>

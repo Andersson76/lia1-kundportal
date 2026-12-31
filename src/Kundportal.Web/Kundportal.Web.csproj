@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Kundportal.Core\Kundportal.Core.csproj" />
+    <ProjectReference Include="..\Kundportal.Http\Kundportal.Http.csproj" />
     <ProjectReference Include="..\Kundportal.Infrastructure\Kundportal.Infrastructure.csproj" />
   </ItemGroup>
 

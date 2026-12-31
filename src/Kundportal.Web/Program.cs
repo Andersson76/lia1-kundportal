@@ -1,3 +1,5 @@
+using Kundportal.Http;
+
 namespace Kundportal.Web;
 
 public static class Program
@@ -26,6 +28,9 @@ public static class Program
         });
 
         var app = builder.Build();
+
+        app.UseRouting();
+        app.UseMiddleware<RequestLoggingMiddleware>("Kundportal.Web");
 
         app.MapHealthChecks("/health");
 
