@@ -8,6 +8,12 @@ public static class Program
     {
         var builder = WebApplication.CreateBuilder(args);
 
+        builder.Logging.AddJsonConsole(options =>
+        {
+            options.TimestampFormat = "O";
+            options.UseUtcTimestamp = true;
+        });
+
         builder.Services.AddHealthChecks();
 
         builder.Services.AddHttpClient("Api", client =>
