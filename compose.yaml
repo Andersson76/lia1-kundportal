@@ -1,11 +1,11 @@
 services:
   api:
-    image: andersson76/kundportal-api:1.0
+    image: andersson76/kundportal-api:1.6
     ports:
       - "127.0.0.1:5092:8080"
 
   web:
-    image: andersson76/kundportal-web:1.0
+    image: andersson76/kundportal-web:1.6
     environment:
       Api__BaseUrl: "http://api:8080"
     ports:
