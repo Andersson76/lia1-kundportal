@@ -1,0 +1,16 @@
+name: kundportal-local
+
+services:
+  api:
+    image: kundportal-api:lia1-8
+    ports:
+      - "127.0.0.1:5092:8080"
+
+  web:
+    image: kundportal-web:lia1-8
+    environment:
+      Api__BaseUrl: "http://api:8080"
+    ports:
+      - "127.0.0.1:5093:8080"
+    depends_on:
+      - api

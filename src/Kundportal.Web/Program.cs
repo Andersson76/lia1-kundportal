@@ -1,3 +1,5 @@
+using Kundportal.Http;
+
 namespace Kundportal.Web;
 
 public static class Program
@@ -7,6 +9,12 @@ public static class Program
     public static WebApplication CreateApp(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
+
+        builder.Logging.AddJsonConsole(options =>
+        {
+            options.TimestampFormat = "O";
+            options.UseUtcTimestamp = true;
+        });
 
         builder.Services.AddHealthChecks();
 
@@ -20,6 +28,9 @@ public static class Program
         });
 
         var app = builder.Build();
+
+        app.UseRouting();
+        app.UseMiddleware<RequestLoggingMiddleware>("Kundportal.Web");
 
         app.MapHealthChecks("/health");
 
